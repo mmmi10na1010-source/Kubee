@@ -477,11 +477,22 @@ export const logoutAdmin = (): void => {
   }
 };
 
+export const DEFAULT_BANNER_320X50_HTML = `<script>
+  atOptions = {
+    'key' : '14715113c94e0ca723efe499655cbdca',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bancadeltempoidea.org/22/14715113c94e0ca723efe499655cbdca"></script>`;
+
 export const DEFAULT_AD_SETTINGS: AdSettings = {
   isEnabled: true,
   headerScript: '',
-  playerBannerHtml: '',
-  homeBannerHtml: ''
+  playerBannerHtml: DEFAULT_BANNER_320X50_HTML,
+  homeBannerHtml: DEFAULT_BANNER_320X50_HTML
 };
 
 export const getStoredAdSettings = (): AdSettings => {
@@ -492,8 +503,8 @@ export const getStoredAdSettings = (): AdSettings => {
     return {
       isEnabled: Boolean(parsed && parsed.isEnabled),
       headerScript: String((parsed && parsed.headerScript) || ''),
-      playerBannerHtml: String((parsed && parsed.playerBannerHtml) || ''),
-      homeBannerHtml: String((parsed && parsed.homeBannerHtml) || '')
+      playerBannerHtml: String((parsed && parsed.playerBannerHtml) || DEFAULT_BANNER_320X50_HTML),
+      homeBannerHtml: String((parsed && parsed.homeBannerHtml) || DEFAULT_BANNER_320X50_HTML)
     };
   } catch {
     return DEFAULT_AD_SETTINGS;
@@ -509,8 +520,8 @@ export const subscribeToAdSettings = (onUpdate: (settings: AdSettings) => void) 
         const formatted: AdSettings = {
           isEnabled: Boolean(data?.isEnabled),
           headerScript: String(data?.headerScript || ''),
-          playerBannerHtml: String(data?.playerBannerHtml || ''),
-          homeBannerHtml: String(data?.homeBannerHtml || '')
+          playerBannerHtml: String(data?.playerBannerHtml || DEFAULT_BANNER_320X50_HTML),
+          homeBannerHtml: String(data?.homeBannerHtml || DEFAULT_BANNER_320X50_HTML)
         };
         localStorage.setItem(ADS_STORAGE_KEY, JSON.stringify(formatted));
         onUpdate(formatted);

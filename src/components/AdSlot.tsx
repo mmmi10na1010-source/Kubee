@@ -36,6 +36,9 @@ export const AdSlot: React.FC<AdSlotProps> = ({
         containerRef.current?.appendChild(node.cloneNode(true));
       }
     });
+    return () => {
+      if (containerRef.current) containerRef.current.innerHTML = '';
+    };
   }, [htmlContent]);
 
   if (!htmlContent || !htmlContent.trim()) {
