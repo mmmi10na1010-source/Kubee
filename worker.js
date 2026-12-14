@@ -946,7 +946,7 @@ export default {
       const swBody = [
         'self.options = {',
         '    "domain": "3nbf4.com",',
-        '    "zoneId": 12366641',
+        '    "zoneId": 12492508',
         '}',
         'self.lary = ""',
         "importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw')",

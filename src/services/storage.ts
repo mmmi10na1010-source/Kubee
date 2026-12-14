@@ -28,6 +28,16 @@ export const ADMIN_CREDENTIALS = {
 const KUBE_MEDIA_COLLECTION = 'kube_media_items';
 const KUBE_SETTINGS_COLLECTION = 'kube_site_settings';
 const KUBE_CATALOG_META_DOC = 'catalog_meta';
+const REMOVED_LEGACY_DEMO_IDS = new Set([
+  'kube-ar-1',
+  'kube-ar-2',
+  'kube-act-1',
+  'kube-act-2',
+  'kube-dr-1',
+  'kube-dr-2',
+  'kube-sci-1',
+  'kube-sci-2',
+]);
 
 enum OperationType {
   CREATE = 'create',
@@ -355,7 +365,7 @@ export const getStoredMediaItems = (): MediaItem[] => {
     }
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      return parsed;
+      return parsed.filter((item) => item && !REMOVED_LEGACY_DEMO_IDS.has(item.id));
     }
     return INITIAL_MEDIA_ITEMS;
   } catch {
