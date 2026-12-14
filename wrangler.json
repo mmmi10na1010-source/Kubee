@@ -1,5 +1,5 @@
 {
-  "name": "b6",
+  "name": "kubee",
   "main": "./worker.js",
   "compatibility_date": "2026-10-10",
   "assets": {

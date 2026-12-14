@@ -13,4 +13,4 @@ Allow: /
 Allow: /assets/
 Allow: /src/assets/
 
-Sitemap: https://b6.mmmi10na1010.workers.dev/sitemap.xml
+Sitemap: https://kubee.mmmi10na1010.workers.dev/sitemap.xml
